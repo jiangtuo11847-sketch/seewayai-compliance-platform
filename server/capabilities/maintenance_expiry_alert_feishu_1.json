@@ -1,0 +1,59 @@
+{
+  "id": "maintenance_expiry_alert_feishu_1",
+  "pluginKey": "@official-plugins/send-feishu-message",
+  "pluginVersion": "1.0.27",
+  "name": "硬件资产维保到期飞书提醒",
+  "description": "在硬件资产维保到期前，自动发送飞书告警通知给对应资产负责人",
+  "icon": "",
+  "paramsSchema": {
+    "order": [
+      "asset_number",
+      "expiry_date",
+      "responsible_user_id",
+      "asset_name"
+    ],
+    "type": "object",
+    "properties": {
+      "asset_number": {
+        "description": "硬件资产编号",
+        "type": "string"
+      },
+      "expiry_date": {
+        "type": "string",
+        "description": "维保到期日期(YYYY-MM-DD格式)"
+      },
+      "responsible_user_id": {
+        "description": "资产负责人用户ID",
+        "type": "string"
+      },
+      "asset_name": {
+        "type": "string",
+        "description": "硬件资产名称"
+      }
+    },
+    "required": [
+      "asset_name",
+      "expiry_date",
+      "responsible_user_id"
+    ]
+  },
+  "formValue": {
+    "sender": "bot",
+    "buttons": [],
+    "title": {
+      "content": "⚠️ 硬件资产维保到期提醒",
+      "color": "red",
+      "title": "资产维保临近到期，请关注续约"
+    },
+    "content": "### 维保到期提醒\n\n您好，您负责的硬件资产即将到期，请及时处理：\n\n- **资产名称**：{{input.asset_name}}\n- **资产编号**：{{input.asset_number}}\n- **维保到期日**：{{input.expiry_date}}\n\n请尽快联系供应商办理续期手续，避免影响资产正常使用。",
+    "receiverUserList": [
+      "{{input.responsible_user_id}}"
+    ],
+    "receiverGroupList": [
+      "7629611307775478726"
+    ]
+  },
+  "createdAt": 1779085600620,
+  "updatedAt": 1779328321297,
+  "createdBy": 7429161313860894748
+}

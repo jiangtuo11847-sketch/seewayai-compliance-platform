@@ -1,0 +1,53 @@
+{
+  "id": "contract_certificate_expiration_test_reminder_1",
+  "pluginKey": "@official-plugins/send-feishu-message",
+  "pluginVersion": "1.0.27",
+  "name": "合同/证书到期提醒测试通知",
+  "description": "用于验证合同/证书到期提醒配置是否正常的测试飞书消息通知，消息内容标明测试性质，接收人动态传入。",
+  "icon": "",
+  "paramsSchema": {
+    "properties": {
+      "certificate_name": {
+        "type": "string",
+        "description": "合同/证书名称"
+      },
+      "expiration_date": {
+        "type": "string",
+        "description": "合同/证书到期日期"
+      },
+      "remind_days": {
+        "type": "string",
+        "description": "提前提醒天数"
+      },
+      "receiver_user_ids": {
+        "type": "array",
+        "description": "接收测试通知的用户ID列表",
+        "items": {
+          "type": "string",
+          "description": "单个用户ID"
+        }
+      }
+    },
+    "required": [
+      "receiver_user_ids",
+      "certificate_name",
+      "expiration_date",
+      "remind_days"
+    ],
+    "type": "object"
+  },
+  "formValue": {
+    "receiverUserList": "{{input.receiver_user_ids}}",
+    "sender": "bot",
+    "buttons": [],
+    "title": {
+      "color": "blue",
+      "title": "提醒配置测试通知",
+      "content": "🧪 提醒配置测试通知"
+    },
+    "content": "这是 **{{input.certificate_name}}** 的提醒配置测试通知，如果您收到此消息，说明提醒通道正常。\n到期日期：{{input.expiration_date}}\n提前提醒天数：{{input.remind_days}}"
+  },
+  "createdAt": 1779948898846,
+  "updatedAt": 1779949056707,
+  "createdBy": 7429161313860894748
+}

@@ -1,0 +1,24 @@
+name: siwei-compliance
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: siwei-compliance-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: siwei_compliance
+      POSTGRES_USER: siwei
+      POSTGRES_PASSWORD: siwei_dev_password
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - siwei_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U siwei -d siwei_compliance"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  siwei_postgres_data:

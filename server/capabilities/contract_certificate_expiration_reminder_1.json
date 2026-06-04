@@ -1,0 +1,62 @@
+{
+  "id": "contract_certificate_expiration_reminder_1",
+  "pluginKey": "@official-plugins/send-feishu-message",
+  "pluginVersion": "1.0.27",
+  "name": "合同证书到期提醒",
+  "description": "合同/证书到期前发送飞书提醒给指定接收人，提醒内容包含到期相关信息。",
+  "icon": "",
+  "paramsSchema": {
+    "properties": {
+      "certificate_name": {
+        "type": "string",
+        "description": "合同/证书名称"
+      },
+      "expiration_date": {
+        "type": "string",
+        "description": "到期日期（YYYY-MM-DD格式）"
+      },
+      "remind_days": {
+        "type": "string",
+        "description": "提前提醒天数"
+      },
+      "receiver_user_ids": {
+        "type": "array",
+        "description": "接收提醒的用户ID列表",
+        "items": {
+          "description": "单个用户ID",
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "receiver_user_ids",
+      "certificate_name",
+      "expiration_date",
+      "remind_days"
+    ],
+    "order": [
+      "certificate_name",
+      "expiration_date",
+      "remind_days",
+      "receiver_user_ids"
+    ],
+    "type": "object"
+  },
+  "formValue": {
+    "title": {
+      "content": "⚠️ 合同/证书到期提醒",
+      "color": "red",
+      "title": "合同证书到期提醒"
+    },
+    "content": "您负责的 **{{input.certificate_name}}** 将在 {{input.remind_days}} 天后到期，到期日期为 {{input.expiration_date}}，请及时处理相关续期事宜。",
+    "receiverUserList": "{{input.receiver_user_ids}}",
+    "sender": "bot",
+    "buttons": [],
+    "receiverGroupList": [
+      "7629611307775478726"
+    ]
+  },
+  "createdAt": 1779085604297,
+  "updatedAt": 1779328401054,
+  "createdBy": 7429161313860894748
+}

@@ -1,0 +1,36 @@
+{
+  "id": "cloud_cost_anomaly_analysis_1",
+  "pluginKey": "@official-plugins/ai-text-generate",
+  "pluginVersion": "1.0.16",
+  "name": "云成本异常分析",
+  "description": "基于AI分析云成本异常数据并生成优化建议，输入成本数据和异常阈值，输出优化建议文本。",
+  "icon": "",
+  "paramsSchema": {
+    "properties": {
+      "anomaly_threshold": {
+        "type": "string",
+        "description": "异常阈值设置，如费用涨幅百分比、超出预算比例等"
+      },
+      "cost_data": {
+        "description": "云成本数据，包含各服务费用、使用量、对比周期等信息",
+        "type": "string"
+      }
+    },
+    "required": [
+      "cost_data",
+      "anomaly_threshold"
+    ],
+    "type": "object"
+  },
+  "formValue": {
+    "modelID": "87",
+    "modelParams": {
+      "maxTokens": 8192,
+      "temperature": 0.5
+    },
+    "prompt": "你是一位专业的云成本优化专家，拥有丰富的云资源成本管理经验，擅长从复杂的成本数据中识别异常并提供可落地的优化建议。\n\n请基于以下云成本数据和异常阈值进行分析：\n云成本数据：{{input.cost_data}}\n异常阈值：{{input.anomaly_threshold}}\n\n分析和输出要求：\n1. 异常识别：首先明确指出哪些云服务或资源存在成本异常，异常程度如何，符合哪些异常阈值条件\n2. 原因分析：深入分析异常产生的可能原因，从资源配置、使用模式、计费规则等多维度进行拆解\n3. 优化建议：针对每个异常点提供具体、可落地的优化方案，包含操作步骤、预期成本节省比例、实施难度评估\n4. 优先级排序：将优化建议按高、中、低优先级排序，说明排序依据\n5. 长期建议：提供长期的云成本管理最佳实践，帮助预防类似异常再次发生\n\n输出要求：\n- 结构清晰，使用分点或小标题区分不同部分\n- 数据准确，所有分析都要有对应的成本数据支撑\n- 建议务实，避免空泛的理论描述，优先提供可快速落地的方案\n- 语言专业，适合技术和财务人员共同阅读"
+  },
+  "createdAt": 1779085605824,
+  "updatedAt": 1779085605824,
+  "createdBy": 7429161313860894748
+}

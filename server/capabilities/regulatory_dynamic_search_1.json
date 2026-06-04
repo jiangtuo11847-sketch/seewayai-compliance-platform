@@ -1,0 +1,24 @@
+{
+  "id": "regulatory_dynamic_search_1",
+  "pluginKey": "@official-plugins/ai-search-summary",
+  "pluginVersion": "1.0.10",
+  "name": "法规动态搜索实例",
+  "description": "每天搜索地理信息合规、车联网监管、数据安全相关的最新法律法规动态，生成摘要简报，搜索关键词聚焦中国地理信息测绘合规、智能网联汽车监管、车联网数据安全等领域",
+  "icon": "",
+  "paramsSchema": {
+    "type": "object",
+    "properties": {
+      "additional_query": {
+        "type": "string",
+        "description": "补充搜索关键词（可选）"
+      }
+    }
+  },
+  "formValue": {
+    "query": "中国地理信息测绘合规 智能网联汽车监管 车联网数据安全 最新法律法规动态 {{input.additional_query}}",
+    "instruction": "整理成摘要简报，按领域分类，突出更新时间、核心内容和影响范围"
+  },
+  "createdAt": 1779846878696,
+  "updatedAt": 1779846878696,
+  "createdBy": 7429161313860894748
+}

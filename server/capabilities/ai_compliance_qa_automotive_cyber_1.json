@@ -1,0 +1,31 @@
+{
+  "id": "ai_compliance_qa_automotive_cyber_1",
+  "pluginKey": "@official-plugins/ai-text-generate",
+  "pluginVersion": "1.0.16",
+  "name": "AI合规问答助手",
+  "description": "针对车联网、自动驾驶、地理信息、网络安全等领域的合规问题，提供专业的法规解读和合规建议",
+  "icon": "",
+  "paramsSchema": {
+    "required": [
+      "question"
+    ],
+    "type": "object",
+    "properties": {
+      "question": {
+        "description": "用户提出的合规领域相关问题，可涉及车联网、自动驾驶、地理信息、网络安全等方向",
+        "type": "string"
+      }
+    }
+  },
+  "formValue": {
+    "prompt": "你是一位专业的合规领域专家，深耕车联网、自动驾驶、地理信息、网络安全等相关领域的法律法规与政策要求，熟悉国内国际相关监管框架和行业标准。\n\n请针对用户提出的以下合规问题进行专业解答：\n用户问题：{{input.question}}\n\n回答要求：\n1. 准确性：引用的法律法规、政策条款需准确有效，如有不确定的内容请明确说明\n2. 专业性：体现合规领域的专业深度，使用规范术语但保持通俗易懂\n3. 结构性：回答逻辑清晰，分点阐述便于理解\n4. 实用性：不仅给出法规解读，还需提供可落地的合规建议和注意事项\n5. 全面性：覆盖问题涉及的各个维度，若问题涉及多个领域需分别说明\n6. 严谨性：对于存在监管灰色地带或尚未明确规定的内容，需明确标注风险提示\n\n如果用户问题超出上述指定领域范围，请明确告知该问题不属于当前服务覆盖范围。",
+    "modelID": "87",
+    "modelParams": {
+      "maxTokens": 8192,
+      "temperature": 0.5
+    }
+  },
+  "createdAt": 1779853115967,
+  "updatedAt": 1779853115967,
+  "createdBy": 7429161313860894748
+}

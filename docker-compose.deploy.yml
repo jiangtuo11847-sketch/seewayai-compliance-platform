@@ -1,0 +1,48 @@
+name: siwei-compliance-deploy
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: siwei-compliance-app:latest
+    container_name: siwei-compliance-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      LOCAL_DEV_PLATFORM: "1"
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "3000"
+      SUDA_DATABASE_URL: postgres://siwei:siwei_dev_password@postgres:5432/siwei_compliance
+      ARK_API_KEY: ${ARK_API_KEY:-}
+      ARK_MODEL_ID: ${ARK_MODEL_ID:-}
+      ARK_BASE_URL: ${ARK_BASE_URL:-}
+    ports:
+      - "3000:3000"
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: siwei-compliance-postgres-deploy
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: siwei_compliance
+      POSTGRES_USER: siwei
+      POSTGRES_PASSWORD: siwei_dev_password
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - siwei_deploy_postgres_data:/var/lib/postgresql/data
+      - ./scripts/db/init.sql:/docker-entrypoint-initdb.d/010-init.sql:ro
+      - ./scripts/db/seed.sql:/docker-entrypoint-initdb.d/020-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U siwei -d siwei_compliance"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  siwei_deploy_postgres_data:
